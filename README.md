@@ -11,7 +11,7 @@ Traditional DAST tools like OWASP ZAP are powerful but may be heavy to operate d
 - Surface common misconfigurations (security headers, CORS, cache) and client-side risks.
 - Validate against ZAP-style findings on known targets (e.g., OWASP Juice Shop).
 
-## What it does (high level)
+## What it does
 
 - Quick Scan (current page): Injects a content script to analyze DOM/HTML and merges passive network header issues; checks robots.txt, HTTP methods; probes socket.io to surface sid-in-URL and anti-clickjacking gaps.
 - Deep Scan (same-origin crawl): BFS up to depth 2 / 20 pages, fetching HTML and headers, parsing subresources, and probing common bundler assets (runtime.js, main.js, vendor.js, polyfills.js, styles.css) to broaden header/CORS coverage.
@@ -78,12 +78,6 @@ Traditional DAST tools like OWASP ZAP are powerful but may be heavy to operate d
 - checkRobots: Probe `robots.txt`.
 - fingerprintingEnabled: Technology header identification.
 
-## Results & Validation (vs OWASP ZAP)
-
-On OWASP Juice Shop, our deep_scan_6.json shows strong parity with ZAP’s 2025-12-03 report across: missing security headers, anti-clickjacking, session ID in URL (socket.io), CORS misconfig (ACAO:*), caching behavior, vulnerable JS library (jQuery 2.2.4), cross-domain JS, timestamp and private IP disclosures.
-
-Known polish items: classify "Server leaks version info" explicitly; dedupe transient socket.io polling entries; tighten private-IP regex.
-
 ## Limitations
 
 - Heuristic-only XSS/SQLi (no active payload injection).
@@ -97,12 +91,6 @@ Known polish items: classify "Server leaks version info" explicitly; dedupe tran
 - Dedupe socket.io entries by normalizing `t=` and grouping by `sid`.
 - Expand library fingerprinting and advisories.
 - Optional active XSS/SQLi probes.
-
-## References
-
-- See `doc/` for progress report and reviewed papers.
-- See `Results/demo_juice_shop/` for deep_scan_6.json and ZAP report.
-
 
 ## Installation
 
