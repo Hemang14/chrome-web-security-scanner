@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>WebSec Scanner Options</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    h1 {
+      color: #2196F3;
+    }
+    .option {
+      margin: 20px 0;
+      padding: 15px;
+      background: #f5f5f5;
+      border-radius: 8px;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+    input[type="checkbox"] {
+      margin-right: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>WebSec Scanner Settings</h1>
+  
+  <div class="option">
+    <label>
+      <input type="checkbox" id="auto-scan" checked>
+      Enable automatic scanning on page load
+    </label>
+  </div>
+  
+  <div class="option">
+    <label>
+      <input type="checkbox" id="show-notifications" checked>
+      Show notifications for critical issues
+    </label>
+  </div>
+  
+  <div class="option">
+    <label>
+      <input type="checkbox" id="deep-scan-enabled">
+      Enable deep scanning features (slower)
+    </label>
+  </div>
+  
+  <div class="option">
+    <label>
+      <input type="checkbox" id="include-subresource-headers">
+      Include subresource headers in analysis (more ZAP-like, can be noisy)
+    </label>
+  </div>
+  
+  <div class="option">
+    <label>
+      <input type="checkbox" id="check-robots" checked>
+      Report robots.txt presence (info)
+    </label>
+  </div>
+  
+  <div class="option">
+    <label>
+      <input type="checkbox" id="fingerprinting-enabled" checked>
+      Report server technologies from headers (info)
+    </label>
+  </div>
+  
+  <button id="save" style="padding: 10px 20px; background: #2196F3; color: white; border: none; border-radius: 4px; cursor: pointer;">Save Settings</button>
+  
+  <script src="options.js"></script>
+</body>
+</html>

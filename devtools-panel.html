@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    h2 {
+      color: #2196F3;
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+      margin-bottom: 10px;
+    }
+    select {
+      padding: 4px 6px;
+      font-size: 12px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 6px 8px;
+      font-size: 12px;
+      border-bottom: 1px solid #eee;
+      vertical-align: top;
+    }
+    th {
+      background: #e3f2fd;
+      text-align: left;
+    }
+    .severity-critical { color: #d32f2f; font-weight: bold; }
+    .severity-high { color: #f57c00; font-weight: bold; }
+    .severity-medium { color: #fbc02d; font-weight: bold; }
+    .severity-low { color: #1976d2; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h2>WebSec Scanner - Current Tab</h2>
+  <div class="controls">
+    <label>Severity:
+      <select id="filter-severity">
+        <option value="all">All</option>
+        <option value="critical">Critical</option>
+        <option value="high">High</option>
+        <option value="medium">Medium</option>
+        <option value="low">Low</option>
+      </select>
+    </label>
+    <label>Source:
+      <select id="filter-source">
+        <option value="all">All</option>
+        <option value="quick">Quick</option>
+        <option value="deep">Deep</option>
+        <option value="headers">Headers</option>
+      </select>
+    </label>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Severity</th>
+        <th>Type</th>
+        <th>Source</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody id="results-body"></tbody>
+  </table>
+
+  <script src="devtools-panel.js"></script>
+</body>
+</html>

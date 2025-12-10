@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <h1>WebSec Scanner</h1>
+    
+    <div id="summary" class="summary"></div>
+    
+    <div class="current-site">
+      <p id="site-url">example.com</p>
+      <span id="security-score" class="score">Score: 85/100</span>
+    </div>
+    
+    <div class="scan-controls">
+      <button id="quick-scan" class="btn-primary">Quick Scan</button>
+      <button id="deep-scan" class="btn-secondary">Deep Scan</button>
+    </div>
+    
+    <div id="scan-progress" class="hidden">
+      <progress id="progress-bar" value="0" max="100"></progress>
+      <p id="progress-text">Scanning...</p>
+    </div>
+    
+    <div class="results">
+      <h3>Security Issues Found</h3>
+      
+      <div class="issue-category critical">
+        <h4>Critical (3)</h4>
+        <ul id="critical-issues"></ul>
+      </div>
+      
+      <div class="issue-category high">
+        <h4>High (5)</h4>
+        <ul id="high-issues"></ul>
+      </div>
+      
+      <div class="issue-category medium">
+        <h4>Medium (8)</h4>
+        <ul id="medium-issues"></ul>
+      </div>
+      
+      <div class="issue-category low">
+        <h4>Low (12)</h4>
+        <ul id="low-issues"></ul>
+      </div>
+    </div>
+    
+    <div class="actions">
+      <button id="export-report">Export Report</button>
+      <button id="view-details">View Details</button>
+    </div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
